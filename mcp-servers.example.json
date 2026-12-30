@@ -1,0 +1,16 @@
+{
+  "_readme": "Copy this file to mcp-servers.json (not committed) and put the secrets in .env. Agents list the servers they may use in agent.md (mcp_servers: [confluence]). 'allow' is the tools they may call without asking: keep these servers read-only. Works with the claude-code and copilot engines.",
+  "confluence": {
+    "_note": "Community server mcp-atlassian (https://github.com/sooperset/mcp-atlassian), run with uv. READ_ONLY_MODE stops agents from changing pages. Needs uv installed (brew install uv).",
+    "command": "uvx",
+    "args": ["mcp-atlassian"],
+    "env": {
+      "CONFLUENCE_URL": "${CONFLUENCE_URL}",
+      "CONFLUENCE_USERNAME": "${CONFLUENCE_USERNAME}",
+      "CONFLUENCE_API_TOKEN": "${CONFLUENCE_API_TOKEN}",
+      "READ_ONLY_MODE": "true",
+      "ENABLED_TOOLS": "confluence_search,confluence_get_page,confluence_get_page_children,confluence_get_comments"
+    },
+    "allow": ["*"]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "incident-postmortem",
+  "title": "Incident postmortem",
+  "description": "An incident becomes a blameless postmortem: gather the facts, write the report and a summary, optionally a deck for the review meeting. Uses only the built-in roles, so you can copy it straight into pipelines/.",
+  "outputs": [
+    { "id": "long", "label": "Postmortem report", "description": "report.md: timeline, impact, causes, what went well, actions", "default": true },
+    { "id": "short", "label": "Short summary", "description": "summary.md: for people who were not involved", "default": true },
+    { "id": "glossary", "label": "Glossary", "description": "glossary.md: systems and terms mentioned" },
+    { "id": "slides_pptx", "label": "Slides (PowerPoint)", "description": "For the incident review meeting" }
+  ],
+  "phases": [
+    {
+      "id": "discovery",
+      "title": "Gather the facts",
+      "role": "investigator",
+      "goal": "Build the timeline, the customer impact and the contributing causes from the incident channel export, the Confluence pages and the people's answers. Ask the requester what is unclear. Save it with update_context. No blame: describe systems and decisions, not people.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Is the timeline complete and sourced? Is the impact stated in customer terms?" },
+      "human_gate": true
+    },
+    {
+      "id": "write",
+      "title": "Write the postmortem",
+      "role": "tech_writer",
+      "goal": "Write the requested documents in @output/. The report has: summary, impact, timeline (table), contributing causes, what went well, what went wrong, and action items with owners and dates.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Blameless? Every action item specific, owned and dated?" },
+      "when_outputs": ["long", "short", "glossary"]
+    },
+    {
+      "id": "present",
+      "title": "Deck for the review meeting",
+      "role": "presenter",
+      "goal": "Make a deck for the incident review: what happened, impact, causes, actions. From the documents in @output/.",
+      "review": { "role": "tech_writer", "max_rounds": 1, "focus": "Same facts and actions as the report?" },
+      "when_outputs": ["slides_pptx"]
+    },
+    {
+      "id": "verify",
+      "title": "Check against the request",
+      "kind": "check",
+      "role": "business_verifier",
+      "goal": "Check the outputs in @output/ against the refined request and context: complete timeline, impact, causes and actionable items. Write @output/verification-report.md.",
+      "on_fail": "write",
+      "max_rounds": 2,
+      "human_gate": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "C4 landscape of the Payments department",
+  "description": "Build a C4 system landscape and one container diagram per system for every system and service the Payments department owns. Sources: the Payments Confluence space (including the architecture PNGs) and the local checkouts under @repos/. Mark anything that only one source shows.",
+  "acceptance": "- Every system in the Payments space or the repos appears, or is listed as out of scope with a reason\n- Every relationship cites its evidence\n- Conflicts between diagrams and configs are listed, not hidden",
+  "pipeline": "landscape",
+  "priority": 2
+}

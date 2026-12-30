@@ -1,0 +1,7 @@
+{
+  "title": "CSV export for the orders list",
+  "description": "Support staff copy orders by hand into spreadsheets. Add a function that turns a list of orders into CSV (id, date, customer, total) so they can download it instead.",
+  "acceptance": "- Columns: id, date (YYYY-MM-DD), customer, total with two decimals\n- Commas and quotes in customer names are escaped\n- An empty list gives just the header row",
+  "pipeline": "software",
+  "priority": 2
+}

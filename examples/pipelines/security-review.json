@@ -1,0 +1,35 @@
+{
+  "id": "security-review",
+  "title": "Security review",
+  "description": "A design or change gets a threat model, reviewed by the architect, then a summary for decision makers. Needs the example security_reviewer role (copy examples/agents/security_reviewer to agents/).",
+  "outputs": [
+    { "id": "threat_model", "label": "Threat model", "description": "threat-model.md: risks ranked, with evidence and fixes", "default": true },
+    { "id": "short", "label": "Short summary", "description": "summary.md: one page for the people who decide" },
+    { "id": "slides_pdf", "label": "Slides (PDF)", "description": "A short deck of the top risks" }
+  ],
+  "phases": [
+    {
+      "id": "threat-model",
+      "title": "Threat model",
+      "role": "security_reviewer",
+      "goal": "Write @output/threat-model.md for the change or design in the ticket, with every risk ranked and cited, and a concrete fix for each.",
+      "review": { "role": "architect", "max_rounds": 2, "focus": "Are the risks real for this design, ranked sensibly, cited, and are the fixes concrete?" },
+      "when_outputs": ["threat_model"]
+    },
+    {
+      "id": "summary",
+      "title": "Summary for decision makers",
+      "role": "tech_writer",
+      "goal": "Write @output/summary.md from @output/threat-model.md: the top risks in plain language, what to fix before release, and what can wait.",
+      "review": { "role": "security_reviewer", "max_rounds": 2, "focus": "Does the summary keep the severity and meaning of each risk?" },
+      "when_outputs": ["short"]
+    },
+    {
+      "id": "present",
+      "title": "Slides",
+      "role": "presenter",
+      "goal": "Make a short PDF deck of the top risks and the fixes, from the documents in @output/.",
+      "when_outputs": ["slides_pdf"]
+    }
+  ]
+}

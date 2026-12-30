@@ -1,0 +1,68 @@
+{
+  "_example": "Personal laptop: agents run through your Claude Code login (no API key). Copy to factory.config.json and change the paths.",
+  "_engines": "provider: claude-code (your Claude Code login), copilot (your GitHub Copilot login), anthropic (API access), mock (free practice)",
+  "provider": "claude-code",
+  "claude_code": {
+    "command": "claude",
+    "extra_args": [],
+    "use_api_key": false
+  },
+  "copilot": {
+    "_model_note": "null = Copilot's default model. Set to a Claude model name exactly as Copilot's /model list shows it.",
+    "command": "copilot",
+    "model": null,
+    "extra_args": []
+  },
+  "run_timeout_minutes": 30,
+  "default_model": "claude-opus-5-5",
+  "default_effort": "high",
+  "max_tokens": 32000,
+  "fallbacks": "default",
+  "eager_input_streaming": true,
+  "max_parallel_runs": 4,
+  "lease_seconds": 120,
+  "data_dir": "data",
+  "_output_dir": "Documents for people (reports, slides, PDFs) go to <output_dir>/<ticket key>/",
+  "output_dir": "output",
+  "port": 8700,
+  "budgets": {
+    "run_usd": 3,
+    "ticket_usd": 15
+  },
+  "default_permissions": {
+    "run_command": "ask"
+  },
+  "allowed_commands": [],
+  "prices": {
+    "_note": "USD per million tokens, Anthropic list prices as of Nov 2026. Used only to estimate cost and enforce budgets. cache_write is the 5-minute cache write price (1.25x input).",
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": 5
+    },
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10,
+      "cache_read": 0.1,
+      "cache_write": 2.5
+    },
+    "claude-haiku-5-5": {
+      "input": 0.1,
+      "output": 0.5,
+      "cache_read": 0.01,
+      "cache_write": 0.125
+    },
+    "default": {
+      "input": 4,
+      "output": 20,
+      "cache_read": 0.2,
+      "cache_write": 5
+    }
+  },
+  "sources": {
+    "_readme": "Read-only folders agents may read as @name/... Roles list the names they may use in agent.md (sources: [repos]).",
+    "repos": "~/code/my-repos",
+    "confluence_export": "~/Downloads/confluence-export"
+  }
+}

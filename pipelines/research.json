@@ -1,0 +1,49 @@
+{
+  "id": "research",
+  "title": "Research brief",
+  "description": "A question becomes sourced documents and, if asked, presentations: investigate and agree on the question, write the chosen documents, make slides and PDFs, verify it all answers what was asked.",
+  "outputs": [
+    { "id": "long", "label": "Full report", "description": "report.md: the complete answer with findings, options, confidence and sources", "default": true },
+    { "id": "short", "label": "Short summary", "description": "summary.md: one page, readable in two minutes", "default": true },
+    { "id": "glossary", "label": "Glossary", "description": "glossary.md: terms and acronyms explained for newcomers" },
+    { "id": "doc_pdf", "label": "Documents as PDF", "description": "Print-ready PDF of each written document" },
+    { "id": "slides_pptx", "label": "Slides (PowerPoint)", "description": "A short deck to present, as .pptx" },
+    { "id": "slides_pdf", "label": "Slides (PDF)", "description": "The same deck as a PDF, for reading and sharing" }
+  ],
+  "phases": [
+    {
+      "id": "discovery",
+      "title": "Discovery",
+      "role": "investigator",
+      "goal": "Find what the requester really needs to know and why, research it in Confluence and on the web, and save the refined question, context and what a good answer must cover with update_context.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Is the refined question what the requester asked? Are facts sourced and gaps named?" },
+      "human_gate": true
+    },
+    {
+      "id": "write",
+      "title": "Write the documents",
+      "role": "tech_writer",
+      "goal": "Write the requested documents in @output/ (report.md, summary.md, glossary.md - only those requested), from context.md and the discovery thread, with citations. The answer first, then evidence by sub-question, then confidence and gaps.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Does each document answer the refined question directly, with sources, in plain language? Do the versions agree with each other?" },
+      "when_outputs": ["long", "short", "glossary"]
+    },
+    {
+      "id": "present",
+      "title": "Presentations and PDFs",
+      "role": "presenter",
+      "goal": "Make the requested presentation outputs in @output/: one slide deck (PowerPoint and/or PDF) and/or PDF versions of the written documents, from the documents in @output/ (when written) or context.md. Nothing new, nothing contradicting the documents.",
+      "review": { "role": "tech_writer", "max_rounds": 2, "focus": "Do the slides and PDFs say what the documents and context say - same facts, numbers and terms, nothing invented? Is the deck clear, answer first, one idea per slide?" },
+      "when_outputs": ["doc_pdf", "slides_pptx", "slides_pdf"]
+    },
+    {
+      "id": "verify",
+      "title": "Business verification",
+      "kind": "check",
+      "role": "business_verifier",
+      "goal": "Check every output in @output/ against the refined question and the criteria in context.md, with evidence, in @output/verification-report.md. All requested outputs must exist.",
+      "on_fail": "write",
+      "max_rounds": 2,
+      "human_gate": true
+    }
+  ]
+}

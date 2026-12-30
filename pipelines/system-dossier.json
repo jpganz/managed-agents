@@ -1,0 +1,29 @@
+{
+  "id": "system-dossier",
+  "title": "System dossier (sub-ticket)",
+  "description": "One system of a landscape survey: transcribe its diagrams, then describe it with cited evidence. Used as sub-tickets by the landscape pipeline.",
+  "phases": [
+    {
+      "id": "diagrams",
+      "title": "Read the diagrams",
+      "role": "diagram_reader",
+      "goal": "Find every diagram of this system (Confluence attachments, exported pages, repository docs) and transcribe each into diagrams.md: elements, connections, labels, groups, unreadable parts, counts.",
+      "review": {
+        "role": "evidence_checker",
+        "max_rounds": 2,
+        "focus": "Look at each image yourself: do the counts and labels in diagrams.md match exactly?"
+      }
+    },
+    {
+      "id": "facts",
+      "title": "Describe the system",
+      "role": "system_analyst",
+      "goal": "Write system.json (this system, its containers, its outgoing relationships, its users) from Confluence, diagrams.md and the repository configuration, every fact cited, conflicts recorded. c4_build with fragment: true must pass.",
+      "review": {
+        "role": "evidence_checker",
+        "max_rounds": 3,
+        "focus": "Open every cited source: is each fact supported? Is anything important in the config or diagrams missing?"
+      }
+    }
+  ]
+}

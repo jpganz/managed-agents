@@ -1,0 +1,28 @@
+{
+  "id": "quick-fix",
+  "title": "Quick fix",
+  "description": "A small, well-understood change: build, review, then a business check. No discovery.",
+  "phases": [
+    {
+      "id": "build",
+      "title": "Implementation",
+      "role": "developer",
+      "goal": "Make the change the ticket describes, as small as possible, and say how each acceptance criterion is met.",
+      "review": {
+        "role": "code_reviewer",
+        "max_rounds": 2,
+        "focus": "Correct, safe, and no more than what was asked."
+      }
+    },
+    {
+      "id": "verify",
+      "title": "Business verification",
+      "role": "business_verifier",
+      "goal": "Check the change against the ticket's request and acceptance criteria, with evidence, in verification-report.md.",
+      "kind": "check",
+      "on_fail": "build",
+      "max_rounds": 2,
+      "human_gate": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "title": "Trim whitespace from search input",
+  "description": "Searching for ' invoice' with a leading space finds nothing. Trim the input before searching.",
+  "acceptance": "- Leading and trailing spaces are ignored\n- An input of only spaces is treated as empty",
+  "pipeline": "quick-fix",
+  "priority": 3
+}

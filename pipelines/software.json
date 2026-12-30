@@ -1,0 +1,54 @@
+{
+  "id": "software",
+  "title": "Software change",
+  "description": "From a request to built, tested, documented and business-verified code. Discovery first: the investigator finds the context, agrees it with you, and everyone works from it. Every phase is checked by a different role in a fresh context.",
+  "phases": [
+    {
+      "id": "discovery",
+      "title": "Discovery",
+      "role": "investigator",
+      "goal": "Find the business context behind the request (Confluence, web), ask the requester what only they can answer, and save the refined request, context and acceptance criteria with update_context.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Does the refined request match what the requester said in the ticket and the answers? Are the criteria testable and the important facts sourced? Are the gaps named?" },
+      "human_gate": true
+    },
+    {
+      "id": "spec",
+      "title": "Specification",
+      "role": "product_owner",
+      "goal": "Turn the refined request and business context into spec.md: the problem, the behaviour, numbered acceptance criteria that can each be tested, edge cases, and what is out of scope.",
+      "review": { "role": "architect", "max_rounds": 2, "focus": "Is every acceptance criterion specific and testable? Is anything ambiguous, contradictory or missing? Is it buildable as described?" }
+    },
+    {
+      "id": "build",
+      "title": "Implementation",
+      "role": "developer",
+      "goal": "Implement spec.md in the workspace. Keep the change small and readable. Note in your submission how each acceptance criterion is met.",
+      "review": { "role": "code_reviewer", "max_rounds": 3, "focus": "Correctness against each acceptance criterion, error handling, security, and readability. Only block on real problems." }
+    },
+    {
+      "id": "test",
+      "title": "Testing",
+      "role": "qa_engineer",
+      "goal": "Write automated tests that prove each acceptance criterion, run them, and write test-report.md mapping every criterion to its tests and results.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Does the evidence show every acceptance criterion is met, as the requester meant it?" }
+    },
+    {
+      "id": "docs",
+      "title": "Documentation",
+      "role": "tech_writer",
+      "goal": "Write or update README.md: what it does, how to install and use it, with a short example, and known limitations.",
+      "review": { "role": "product_owner", "max_rounds": 2, "focus": "Accurate against the spec and the code, and understandable by a new user." }
+    },
+    {
+      "id": "verify",
+      "title": "Business verification",
+      "kind": "check",
+      "role": "business_verifier",
+      "goal": "Grade the delivered result against the original request, the agreed business context and every acceptance criterion, with evidence, in verification-report.md.",
+      "focus": "Would the requester accept this as solving their problem?",
+      "on_fail": "build",
+      "max_rounds": 2,
+      "human_gate": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Should we move card payments to the new ledger this year?",
+  "description": "The steering group must decide by the end of the month whether to migrate card payments from the old ledger to the new one this year, and how. Look at the Payments and Ledger spaces in Confluence and at what the vendor says about support for the old ledger. We need to know the risks, the cost and the order of steps.",
+  "acceptance": "- A clear yes/no recommendation with the main reasons\n- The risks and how to reduce them\n- A rough cost and timeline",
+  "pipeline": "research",
+  "priority": 1,
+  "outputs": ["long", "short", "glossary", "slides_pptx", "slides_pdf"],
+  "output_notes": "For the steering group: no jargon, at most 8 slides, answer first."
+}
